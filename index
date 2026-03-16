@@ -1,0 +1,39 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+   "bairro": ["Centro","Jardim Paulista","Vila Nova","Parque Industrial"],
+   "populacao": [15000,8000,12000,9000],
+   "renda_media": [2500,3200,1800,2200],
+   "bares": [10,3,6,4],
+   "mercados": [5,2,4,3]
+}
+
+df = pd.DataFrame(data)
+
+# salvar arquivo
+df.to_csv("bairro_dados.csv", index=False)
+
+print("Arquivo criado com sucesso!")
+
+# criar concorrência
+df["concorrencia"] = df["bares"] + df["mercados"]
+
+# evitar divisão por zero
+df["concorrencia"] = df["concorrencia"].replace(0,1)
+
+# calcular potencial
+df["potencial"] = (df["renda_media"] * df["populacao"]) / df["concorrencia"]
+
+ranking = df.sort_values("potencial", ascending=False)
+
+print(ranking)
+
+# gráfico
+ranking.plot(x="bairro", y="potencial", kind="bar")
+
+plt.title("Potencial de Bairro para Abrir Adega")
+plt.xlabel("Bairro")
+plt.ylabel("Potencial")
+
+plt.show()
